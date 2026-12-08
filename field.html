@@ -1,0 +1,12 @@
+<div class="field{{if .Wide}} wide{{end}}">
+{{if eq .Type "radio"}}
+<fieldset><legend>{{.Label}}{{if .Required}} <span class="required">*</span>{{end}}</legend>
+{{range .Options}}<label class="choice"><input type="radio" name="{{$.Name}}" value="{{.}}" {{if eq . $.Value}}checked{{end}} {{if $.Required}}required{{end}} {{if $.Error}}aria-invalid="true" aria-describedby="error-{{$.Name}}"{{end}}> {{.}}</label>{{end}}</fieldset>
+{{else}}
+<label for="field-{{.Name}}">{{.Label}}{{if .Required}} <span class="required">*</span>{{end}}</label>
+{{if eq .Type "textarea"}}<textarea id="field-{{.Name}}" name="{{.Name}}" placeholder="{{.Placeholder}}" rows="3" {{if .Required}}required{{end}} {{if .Error}}aria-invalid="true" aria-describedby="error-{{.Name}}"{{end}}>{{.Value}}</textarea>
+{{else if eq .Type "select"}}<select id="field-{{.Name}}" name="{{.Name}}" {{if .Required}}required{{end}} {{if .Error}}aria-invalid="true" aria-describedby="error-{{.Name}}"{{end}}><option value="">{{.Placeholder}}</option>{{range .Options}}<option {{if eq . $.Value}}selected{{end}}>{{.}}</option>{{end}}</select>
+{{else}}<input id="field-{{.Name}}" type="{{.Type}}" name="{{.Name}}" value="{{.Value}}" placeholder="{{.Placeholder}}" {{if .Digits}}inputmode="numeric"{{end}} {{with .MaxLength}}maxlength="{{.}}"{{end}} {{if .Required}}required{{end}} {{if .Error}}aria-invalid="true" aria-describedby="error-{{.Name}}"{{end}}>
+{{end}}{{end}}
+{{if .Error}}<small class="error" id="error-{{.Name}}">{{.Error}}</small>{{end}}
+</div>

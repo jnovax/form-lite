@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Title}} · Xưởng In</title>
+  <link rel="stylesheet" href="static/style.css">
+  <script defer src="static/submit.js"></script>
+</head>
+<body>
+<header><div class="shell top">
+  <a class="brand" href="./" aria-label="Xưởng In"><span class="mark" aria-hidden="true">✳</span>Xưởng In<span class="brand-dot">.</span></a>
+  <span class="top-label">Workshop in thủ công</span>
+</div></header>
+<main class="shell spread">
+ <section class="intro" aria-labelledby="workshop">
+  <div class="poster"><img src="static/ban-in.jpg" alt="Tranh in khắc một nhành lá đen trên nền cam son">
+   <div class="poster-meta"><span>XƯỞNG IN</span><span>LINOCUT WORKSHOP</span></div>
+   <div class="poster-caption"><span>ORIGINAL PRINT</span><span>✳</span></div>
+  </div>
+  <div class="event"><span class="eyebrow"><i></i> WORKSHOP IN KHẮC</span>
+   <h1 id="workshop">Chạm khắc <em>&amp;</em> in tay.</h1>
+   <p>Làm quen với dao khắc, lăn mực và tự tay in tác phẩm đầu tiên của bạn lên giấy.</p>
+   <div class="facts"><span>◷ &nbsp; 2 giờ 30 phút</span><span>⌂ &nbsp; Tại xưởng</span></div>
+  </div>
+ </section>
+ <section class="card" aria-labelledby="form-title">
+ {{if .Sent}}
+  <div class="success"><span aria-hidden="true">✓</span><h2 id="form-title">Đăng ký thành công</h2><p>{{.Success}}</p><a href="./">Quay lại biểu mẫu →</a></div>
+ {{else}}
+  <h2 id="form-title">{{.Title}}</h2><p class="description">{{.Description}}</p>
+  <form method="post" data-submit-once novalidate>
+    <div class="grid">{{range .Fields}}{{field .Name}}{{end}}</div>
+    <button type="submit">
+      <span data-submit-label>{{.Submit}} <span aria-hidden="true">→</span></span>
+      <span class="submit-progress" data-submit-progress hidden>Đang gửi…</span>
+    </button>
+    <small class="note"><b>*</b> Trường bắt buộc</small>
+  </form>
+ {{end}}
+ </section>
+</main>
+</body></html>

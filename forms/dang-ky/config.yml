@@ -1,0 +1,47 @@
+title: Đăng ký tham dự
+description: Điền thông tin bên dưới để đăng ký một buổi thực hành tại Xưởng In.
+submit: Gửi đăng ký
+success: Xưởng In đã nhận được thông tin đăng ký của bạn.
+fields:
+  - name: ho_ten
+    label: Họ và tên
+    type: text
+    placeholder: Nhập họ và tên của bạn
+    wide: true
+    rules:
+      - kind: required
+        message: Bạn vui lòng nhập họ và tên.
+      - kind: min_length
+        value: 2
+        message: Họ và tên cần có ít nhất 2 ký tự.
+      - {kind: max_length, value: 100}
+  - name: email
+    label: Email
+    type: email
+    placeholder: ban@example.com
+    rules:
+      - {kind: required, message: Bạn vui lòng nhập email.}
+      - {kind: email, message: Hãy kiểm tra lại địa chỉ email của bạn.}
+  - name: dien_thoai
+    label: Số điện thoại
+    type: tel
+    placeholder: Nhập số điện thoại
+    rules:
+      - {kind: digits, message: Hãy chỉ nhập chữ số.}
+      - {kind: min_length, value: 9, message: Số điện thoại cần ít nhất 9 chữ số.}
+      - {kind: max_length, value: 20, message: Số điện thoại tối đa 20 chữ số.}
+  - name: ca
+    label: Ca tham dự
+    type: select
+    wide: true
+    placeholder: Chọn khung giờ phù hợp
+    options: ['Ca sáng · 09:00–11:30', 'Ca chiều · 14:00–16:30']
+    rules:
+      - {kind: required, message: Bạn vui lòng chọn một ca tham dự.}
+  - name: ghi_chu
+    label: Ghi chú
+    type: textarea
+    wide: true
+    placeholder: Điều bạn muốn chia sẻ với xưởng…
+    rules:
+      - {kind: max_length, value: 500, message: Ghi chú tối đa 500 ký tự.}

@@ -1,0 +1,33 @@
+:root{--ink:#292b24;--paper:#f7f6ef;--orange:#b34522;--line:#d9d9cf}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 "Work Sans",Arial,sans-serif}.shell{width:min(1140px,90%);margin:auto}
+header{border-bottom:1px solid var(--line)}.top{height:79px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;color:var(--ink);text-decoration:none;font-size:29px;font-weight:750;letter-spacing:-1.7px}.brand-dot{color:var(--orange)}.mark{letter-spacing:0;display:grid;place-items:center;background:var(--ink);font-size:32px;line-height:1;color:#f7efdf;width:36px;height:36px;margin-right:10px;border-radius:5px}.top-label{font:12px/1.5 monospace;color:#64665b}
+.spread{display:grid;grid-template-columns:1fr 1.1fr;align-items:start;gap:clamp(24px,4vw,60px);padding-block:clamp(28px,4vw,56px)}.intro{min-width:0}.poster{position:relative;background:#ee7142;overflow:hidden;border:1px solid #292b2440;border-radius:3px}.poster img{display:block;width:100%;aspect-ratio:1.48;object-fit:cover}.poster-meta,.poster-caption{position:absolute;left:5%;right:5%;display:flex;align-items:center;justify-content:space-between;color:#2d3024;font:700 10px/1.4 monospace;letter-spacing:1.4px}.poster-meta{top:6%;border-bottom:1px solid #35372b88;padding-bottom:5px}.poster-caption{bottom:5%}.poster-caption span:last-child{font-size:23px;line-height:1}
+.event{padding-top:27px}.eyebrow{display:flex;align-items:center;gap:8px;color:#875038;font:600 11px monospace;letter-spacing:1.4px}.eyebrow i{width:18px;height:1px;background:currentColor}h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:500;line-height:1.13}h1{font-size:clamp(38px,4vw,58px);letter-spacing:-2.3px;margin:14px 0}h1 em{color:var(--orange)}.event p,.description,.success p{color:#64665d;margin:0;line-height:1.65}.event p{max-width:430px}.facts{display:flex;gap:22px;border-top:1px solid var(--line);margin-top:22px;padding-top:15px;font-size:13px}
+.card{border:1px solid #d6d7cc;border-radius:8px;background:#fffefa;padding:clamp(22px,2.8vw,40px);box-shadow:0 3px 8px #28271806}h2{font-size:clamp(31px,3vw,42px);letter-spacing:-1.4px;margin:0 0 8px}.description{font-size:14px}form{margin-top:23px;padding-top:22px;border-top:1px solid var(--line)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.wide{grid-column:1/-1}label,legend{font-size:13px;font-weight:600;display:block;margin-bottom:6px}.required,.note b,.error{color:#a53d23}.field input:not([type=radio]),select,textarea{width:100%;color:var(--ink);font:inherit;font-size:14px;border:1px solid #d3d4c9;border-radius:5px;background:#fff;padding:11px 12px}.field input:focus,select:focus,textarea:focus{outline:2px solid #a44727;outline-offset:1px}.field [aria-invalid=true]{border-color:var(--orange)!important}textarea{resize:vertical;display:block}.error{display:block;font-size:12px;margin-top:4px}.choice{font-weight:400}fieldset{border:0;padding:0;margin:0}button{display:flex;width:100%;align-items:center;justify-content:center;gap:10px;border:0;background:#a94223;border-radius:5px;color:white;padding:12px;font:600 15px/1.4 inherit;font-family:inherit;font-weight:650;font-size:15px;cursor:pointer;margin-top:22px}button:hover{background:#8e361c}.note{color:#76786e;display:block;text-align:center;font-size:11px;margin-top:10px}.success>span{font-size:30px;color:var(--orange)}.success a{display:inline-block;color:var(--orange);margin-top:20px}
+@media(max-width:760px){.shell{width:92%}.top{height:64px}.spread{grid-template-columns:1fr;gap:22px}.poster img{max-height:240px}.event{padding-top:18px}.card{padding:24px}.facts{margin-top:14px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.top-label{font-size:10px}.card{padding:20px}.poster-meta,.poster-caption{font-size:8px}}
+
+form[aria-busy="true"] button:disabled {
+  background-color: #85442f;
+  cursor: progress;
+}
+.submit-progress:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: .6em;
+}
+.submit-progress::before {
+  content: "";
+  width: .9em;
+  height: .9em;
+  border: 2px solid rgb(255 255 255 / 40%);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: submit-spin .75s linear infinite;
+}
+@keyframes submit-spin {
+  to { transform: rotate(1turn); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .submit-progress::before { animation: none; }
+}
